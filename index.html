@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#180f20">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Talechen，生日快乐。吹灭蜡烛，收集星光，放一场只属于你的烟花。">
+  <title>Talechen · 今晚的愿望</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23261730'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='46' fill='%23f5dabb'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<main class="experience" id="experience" aria-labelledby="birthday-title">
+  <canvas id="stars" aria-hidden="true"></canvas><canvas id="fireworks" aria-hidden="true"></canvas>
+  <header class="scene-top">
+    <a class="date-mark" href="#wish" aria-label="9月13日，返回许愿"><span>09 <i> / </i> 13</span><small>A DAY FOR YOU</small></a>
+    <button class="music-button" id="music-toggle" type="button" aria-label="播放《生日快乐》" aria-pressed="false"><span class="music-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="music-label">开启音乐</span></button>
+  </header>
+  <div class="scene-content">
+    <section class="panel cake-panel" id="wish-panel" role="tabpanel" aria-labelledby="tab-wish">
+      <div class="birthday-title"><p lang="en">Happy birthday,</p><h1 id="birthday-title">Talechen<span>.</span></h1><p class="kazakh" lang="kk">Туған күнің құтты болсын</p></div>
+      <div class="cake-scene"><div class="orbit" aria-hidden="true"></div><span class="side-note side-note-left" aria-hidden="true">ONE LITTLE WISH</span><span class="side-note side-note-right" aria-hidden="true">HAPPY BIRTHDAY</span>
+        <button class="cake-button" id="birthday-cake" type="button" aria-label="吹灭蜡烛并许愿" aria-pressed="false"><span class="candle-light" aria-hidden="true"></span><img class="cake-image" src="cake.png" width="1254" height="1254" alt="紫葡萄与奶油花边的卡通生日蛋糕，插着一支蜡烛" fetchpriority="high" draggable="false"><span class="flame-anchor" aria-hidden="true"><img class="flame-image" src="flame.png" width="1254" height="1254" alt="" draggable="false"></span><span class="wish-ripple" aria-hidden="true"></span></button>
+      </div>
+      <div class="wish-copy"><p class="wish-eyebrow" id="wish-eyebrow">MAKE A WISH</p><p id="wish-message" class="wish-message" role="status" aria-live="polite" aria-atomic="true">先许个愿吧。</p><p id="cake-hint" class="cake-hint">点一下蛋糕，吹灭蜡烛。</p></div>
+    </section>
+    <section class="panel constellation-panel" id="stars-panel" role="tabpanel" aria-labelledby="tab-stars" hidden>
+      <div class="chapter-title"><p class="eyebrow">BIRTHDAY WISHES</p><h2>点亮<em>五颗星。</em></h2><p class="panel-intro">每颗星里，都有一句生日祝福。</p></div>
+      <div class="constellation" id="constellation">
+        <svg class="star-lines" viewBox="0 0 700 300" preserveAspectRatio="none" aria-hidden="true"><path class="star-guide" d="M105 177 L238 84 L364 150 L497 69 L595 189"/><path id="collected-lines" d=""/></svg>
+        <button class="wish-star" style="--x:15%;--y:59%" data-star="0" aria-label="点亮第一颗星：快乐" aria-pressed="false"><span aria-hidden="true">✦</span><small>01</small></button>
+        <button class="wish-star" style="--x:34%;--y:28%" data-star="1" aria-label="点亮第二颗星：自由" aria-pressed="false"><span aria-hidden="true">✦</span><small>02</small></button>
+        <button class="wish-star" style="--x:52%;--y:50%" data-star="2" aria-label="点亮第三颗星：勇气" aria-pressed="false"><span aria-hidden="true">✦</span><small>03</small></button>
+        <button class="wish-star" style="--x:71%;--y:23%" data-star="3" aria-label="点亮第四颗星：安心" aria-pressed="false"><span aria-hidden="true">✦</span><small>04</small></button>
+        <button class="wish-star" style="--x:85%;--y:63%" data-star="4" aria-label="点亮第五颗星：好运" aria-pressed="false"><span aria-hidden="true">✦</span><small>05</small></button>
+      </div>
+      <div class="star-message" role="status" aria-live="polite" aria-atomic="true"><p id="star-word" lang="en">Five little wishes.</p><h3 id="star-message">选一颗星星。</h3><span id="star-progress">0 / 5 颗星已点亮</span></div>
+      <button class="text-button" id="reset-stars" hidden>再收集一次 <span aria-hidden="true">↻</span></button>
+    </section>
+    <section class="panel fireworks-panel" id="fireworks-panel" role="tabpanel" aria-labelledby="tab-fireworks" hidden>
+      <div class="chapter-title"><p class="eyebrow">LET THE SKY CELEBRATE</p><h2>来放<em>烟花吧。</em></h2><p class="panel-intro">轻点夜空，或放一场完整的烟花。</p></div>
+      <div class="firework-open-sky" aria-hidden="true"><span class="sky-cross">✧</span><span>TOUCH THE SKY</span></div>
+      <div class="firework-controls"><fieldset class="color-picker"><legend class="sr-only">选择烟花颜色</legend><button class="color-choice is-selected" data-palette="0" aria-pressed="true"><i style="--swatch:#f1ce94"></i>香槟金</button><button class="color-choice" data-palette="2" aria-pressed="false"><i style="--swatch:#b9acf0"></i>葡萄紫</button><button class="color-choice" data-palette="1" aria-pressed="false"><i style="--swatch:#e8a9c8"></i>玫瑰粉</button></fieldset>
+      <button class="firework-button" id="launch-fireworks" type="button"><span aria-hidden="true">✧</span> 放一场烟花 <span class="button-en" lang="en">For you</span></button><p class="show-note" id="show-note" role="status">可以选颜色，也可以直接点夜空。</p></div>
+    </section>
+
+    <section class="panel gift-panel" id="gift-panel" role="tabpanel" aria-labelledby="tab-gift" hidden>
+      <div class="chapter-title gift-heading"><p class="eyebrow">A BIRTHDAY CARD</p><h2>一张<em>生日卡。</em></h2><p class="panel-intro">轻点卡片，把它翻开。</p></div>
+      <div class="birthday-card-space"><button class="birthday-card" id="birthday-card" aria-label="打开生日卡" aria-pressed="false"><span class="birthday-card-inner"><span class="card-face card-front" id="card-front"><span class="card-topline">HAPPY BIRTHDAY <i>✦</i> 09.13</span><span class="card-name">For<br><em>Talechen.</em></span><span class="card-bottomline">open me<span class="card-open-mark" aria-hidden="true">↗</span></span></span><span class="card-face card-back" id="card-back" aria-hidden="true"><span class="card-back-eyebrow">DEAR TALECHEN</span><span class="card-wish">愿你之后过得很好，<br>万事胜意。</span><span class="card-small-wish">新的一岁，<br>多些开心，少些烦恼。</span><span class="card-signoff">Happy birthday!</span><span class="card-date">SEPTEMBER 13 <i>✦</i></span></span></span></button></div>
+      <p id="card-status" class="card-status" role="status" aria-live="polite">生日快乐，Talechen。</p><button class="text-button" id="gift-fireworks" hidden>再放一场烟花 <span aria-hidden="true">✧</span></button>
+    </section>
+  </div>
+  <footer class="scene-bottom"><nav class="scene-tabs" role="tablist" aria-label="生日小世界"><button role="tab" id="tab-wish" aria-controls="wish-panel" aria-selected="true" tabindex="0"><span>01</span> 许愿</button><button role="tab" id="tab-stars" aria-controls="stars-panel" aria-selected="false" tabindex="-1"><span>02</span> 摘星</button><button role="tab" id="tab-fireworks" aria-controls="fireworks-panel" aria-selected="false" tabindex="-1"><span>03</span> 烟花</button><button role="tab" id="tab-gift" aria-controls="gift-panel" aria-selected="false" tabindex="-1"><span>04</span> 生日卡</button></nav><span class="footer-date">SEPTEMBER 13 <i>✦</i></span></footer>
+  <audio id="birthday-music" src="birthday-music.wav" preload="none" loop></audio><p id="music-status" class="sr-only" role="status" aria-live="polite"></p><p id="firework-status" class="sr-only" role="status" aria-live="polite"></p>
+</main>
+<noscript><p class="noscript-note">生日快乐，Talechen。请开启浏览器的 JavaScript，和蛋糕与烟花一起玩。</p></noscript>
+</body></html>
